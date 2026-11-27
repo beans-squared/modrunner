@@ -46,7 +46,7 @@ module.exports = {
     const updateCheckJob = cron.schedule('*/3 * * * *', '../jobs/updateCheck.js', { noOverlap: true });
     updateCheckJob.on('execution:finished', async (ctx) => {
       for (const item of ctx.execution.result) {
-        await sendUpdateEmbed(item.requestedProject, item.dbProject, client);
+        await sendUpdateEmbed(item.project, item.dbProject, client);
       }
     });
     updateCheckJob.on('task:failed', (ctx) => {

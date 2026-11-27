@@ -18,9 +18,9 @@
 			"name": "Debug - discord-bot",
 			"type": "node-terminal",
 			"request": "launch",
-			"skipFiles": ["<node_internals>/**"],
-			"command": "doppler run -- node .",
-			"outputCapture": "std"
+			"command": "npm run dev",
+			"cwd": "${workspaceFolder}/discord-bot",
+			"skipFiles": ["<node_internals>/**", "${workspaceFolder}/node_modules/**"]
 		}
 	]
 }

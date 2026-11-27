@@ -86,7 +86,7 @@ exports.task = async () => {
       if (!requestedMods) break;
       const requestedMod = requestedMods.data.find((element) => element.id.toString() === dbProject.id);
       if (!requestedMod) {
-        // logger.warn(`Modrunner failed to locate a database project ${dbProject.name}'s (${dbProject.id}) information in the response data.`);
+        logger.warn(`Modrunner failed to locate a database project ${dbProject.name}'s (${dbProject.id}) information in the response data.`);
         continue;
       }
       // Check if this project has been updated
@@ -120,7 +120,7 @@ exports.task = async () => {
         await dbProject.addFiles([requestedMod.latestFilesIndexes[0].fileId]);
         await dbProject.updateName(requestedMod.name);
 
-        detectedUpdates.push({ requestedMod, dbProject });
+        detectedUpdates.push({ project: requestedMod, dbProject });
       } else {
         logger.trace(`No update detected for ${dbProject.name}.`);
       }
@@ -151,7 +151,7 @@ exports.task = async () => {
           await dbProject.addFiles(requestedProject.versions);
           await dbProject.updateName(requestedProject.title);
 
-          detectedUpdates.push({ requestedProject, dbProject });
+          detectedUpdates.push({ project: requestedProject, dbProject });
         }
       }
 

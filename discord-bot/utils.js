@@ -38,8 +38,6 @@ module.exports = {
           }`,
         };
 
-        logger.debug(versionData);
-
         break;
       }
       case 'Modrinth': {
