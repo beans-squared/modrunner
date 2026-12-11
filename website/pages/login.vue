@@ -11,7 +11,7 @@ if (auth.value.user.id) await navigateTo('/dashboard', { external: true })
 
 const route = useRoute()
 
-// We've recieved an auth code from Discord
+// We've received an auth code from Discord
 if (route.query.code) {
 	if (route.query.state) {
 		const stateCookie = useCookie('state')
